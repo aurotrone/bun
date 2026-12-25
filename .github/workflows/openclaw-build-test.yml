@@ -139,7 +139,7 @@ jobs:
           echo "tree=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
           # shellcheck disable=SC2016
           bun -e 'import { locations, pins } from "./scripts/build/ci-images/spec.ts"; console.log(`llvm-directory=${locations.llvm}\nnode=${pins.nodejs.version}\nrust=${pins.rust.channel}`)' >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ steps.pins.outputs.node }}
       - name: Install native build tools
@@ -247,7 +247,7 @@ jobs:
           tar -czf build/openclaw-ci/bun-linux-x64.tar.gz -C build/release "${members[@]}"
           (cd build/openclaw-ci && sha256sum bun-linux-x64.tar.gz > SHA256SUMS)
           git rev-parse HEAD > build/openclaw-ci/commit.txt
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: bun-linux-x64-${{ github.sha }}-attempt${{ github.run_attempt }}
           path: |
@@ -353,7 +353,7 @@ jobs:
         run: bun scripts/openclaw-ci/tests.ts summary
       - name: Upload diagnostics
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: build-test-report-${{ github.sha }}-attempt${{ github.run_attempt }}
           path: |
@@ -420,7 +420,7 @@ jobs:
           tar -czf build/openclaw-ci/bun-darwin-arm64.tar.gz -C build/openclaw-ci/darwin-arm64 .
           (cd build/openclaw-ci && sha256sum bun-darwin-arm64.tar.gz > SHA256SUMS)
           git rev-parse HEAD > build/openclaw-ci/commit.txt
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         id: bundle
         with:
           name: bun-darwin-arm64-${{ github.sha }}-attempt${{ github.run_attempt }}
@@ -433,7 +433,7 @@ jobs:
           if-no-files-found: error
       - name: Upload build diagnostics
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: build-report-darwin-arm64-${{ github.sha }}-attempt${{ github.run_attempt }}
           path: |
@@ -467,7 +467,7 @@ jobs:
         run: |
           # shellcheck disable=SC2016
           bun -e 'import { pins } from "./scripts/build/ci-images/spec.ts"; console.log(`node=${pins.nodejs.version}`)' >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ steps.pins.outputs.node }}
       - name: Select tests
@@ -475,7 +475,7 @@ jobs:
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha || inputs.base_sha }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || (inputs.base_sha && github.sha) }}
         run: bun scripts/openclaw-ci/tests.ts select
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           artifact-ids: ${{ needs.build-darwin-arm64.outputs.artifact_id }}
           path: build/openclaw-ci/darwin-bundle
@@ -517,7 +517,7 @@ jobs:
         run: bun scripts/openclaw-ci/tests.ts summary
       - name: Upload diagnostics
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: build-test-report-darwin-arm64-${{ github.sha }}-attempt${{ github.run_attempt }}
           path: build/openclaw-ci/*.json
@@ -561,7 +561,7 @@ jobs:
             [[ "$name" =~ ^${prefix}-${EXPECTED_NATIVE_SHA}-attempt[1-9][0-9]*$ ]] || exit 1
           fi
           test "$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$NATIVE_ARTIFACT_ID" --jq .workflow_run.id)" = "$NATIVE_RUN_ID"
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           artifact-ids: ${{ inputs.native_artifact_id }}
           run-id: ${{ inputs.native_run_id }}
@@ -616,7 +616,7 @@ jobs:
           echo "tree=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
           # shellcheck disable=SC2016
           bun -e 'import { locations, pins } from "./scripts/build/ci-images/spec.ts"; console.log(`llvm-directory=${locations.llvm}\nnode=${pins.nodejs.version}\nrust=${pins.rust.channel}`)' >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: inputs.diagnostic == 'trim-linux-source-baseline' || inputs.diagnostic == 'trim-linux-aot-baseline' || inputs.diagnostic == 'trim-linux-runtime'
         with:
           node-version: ${{ steps.pins.outputs.node }}
@@ -914,7 +914,7 @@ jobs:
             --show-output
       - name: Upload focused diagnostics
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: native-diagnostic-${{ inputs.diagnostic }}-${{ github.sha }}-attempt${{ github.run_attempt }}
           path: |
@@ -977,14 +977,14 @@ jobs:
           persist-credentials: false
       - name: Setup the native Node.js reference
         if: inputs.diagnostic != 'shipping-layout-linux-x64'
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "26.15.1"
       - name: Replay qualification or inspect the linked layout
         run: bun scripts/openclaw-ci/shipping-diagnostics.ts
       - name: Upload replay evidence
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: shipping-diagnostic-${{ inputs.diagnostic }}-${{ github.sha }}-attempt${{ github.run_attempt }}
           path: build/openclaw-ci/shipping-diagnostics/
@@ -1009,10 +1009,10 @@ jobs:
           ref: 7c26e8cccd19b74c3443fb3f0ed6fbf9d7d410a3
           persist-credentials: false
           path: consumer/openclaw
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24.22.1"
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           artifact-ids: "13597989409"
           run-id: "42429807742"
@@ -1029,7 +1029,7 @@ jobs:
         run: python3 pipeline/scripts/openclaw-release/consumers.py openclaw release consumer/openclaw "$RUNNER_TEMP/consumer-proof"
       - name: Upload consumer diagnostics
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: consumer-diagnostic-openclaw-${{ github.sha }}-attempt${{ github.run_attempt }}
           path: |
